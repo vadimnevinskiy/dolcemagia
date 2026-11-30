@@ -8,11 +8,18 @@ class User(BaseModel):
     email: str
 
 
-class UserCreate:
+class UserCreate(User):
     password_hash: str
 
 
-class UserResponse:
+class UserUpdate(User):
+    first_name: str | None = None
+    last_name: str | None = None
+    email: str | None = None
+    password_hash: str | None = None
+
+
+class UserResponse(User):
     id: int
     password_hash: str
     created_at: datetime
